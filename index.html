@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #1a1a1a;
+      --paper: #faf8f5;
+      --warm: #f0ece4;
+      --accent: #2d5a7b;
+      --accent-light: #e8f0f6;
+      --muted: #6b6b6b;
+      --border: #d4cfc6;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+      --max-w: 960px;
+      --section-gap: 5rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+    img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #fff; padding: 0.5rem 1rem;
+      z-index: 100; font-size: 0.9rem; border-radius: 0 0 4px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 0.9rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-name {
+      font-family: var(--serif); font-size: 1.15rem; color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.92rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }
+
+    section { padding: var(--section-gap) 0; }
+
+    h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.2rem);
+      line-height: 1.15; margin-bottom: 1.2rem; color: var(--ink);
+    }
+
+    h2 {
+      font-family: var(--serif); font-size: 1.8rem;
+      line-height: 1.25; margin-bottom: 1rem; color: var(--ink);
+    }
+
+    h3 {
+      font-family: var(--serif); font-size: 1.35rem;
+      line-height: 1.3; margin-bottom: 0.5rem;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    .lead {
+      font-size: 1.15rem; color: var(--muted); line-height: 1.75;
+    }
+
+    .hero { padding: 4rem 0 4rem; }
+    .hero-links {
+      display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block; padding: 0.55rem 1.3rem;
+      border-radius: 4px; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--border); color: var(--ink); background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 0; max-width: none;
+    }
+
+    .project {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project:last-child { border-bottom: none; }
+
+    .project-img-placeholder {
+      width: 100%; aspect-ratio: 16 / 10;
+      background: var(--warm); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem; border: 1px dashed var(--border);
+    }
+
+    .project-meta {
+      display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+    }
+
+    .project-description { color: var(--muted); font-size: 0.97rem; }
+
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-weight: 600; font-size: 0.92rem; margin-top: 0.8rem;
+    }
+    .project-link::after { content: '→'; transition: transform 0.2s; }
+    .project-link:hover::after { transform: translateX(3px); }
+
+    .docs-list { list-style: none; }
+    .docs-list li {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem;
+    }
+    .docs-list li:last-child { border-bottom: none; }
+    .doc-title { font-weight: 600; font-size: 1.05rem; }
+    .doc-course { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+
+    @media (max-width: 720px) {
+      .project { grid-template-columns: 1fr; }
+
+      .nav-inner { flex-direction: column; gap: 0.6rem; }
+      .nav-links { gap: 1.2rem; }
+
+      .docs-list li { flex-direction: column; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <span class="nav-name">Niall Gavin</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#docs">Design Docs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="hero" id="about">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>HCI Portfolio</h1>
+          <p class="lead">
+            Senior Computer Science student at the University of New Hampshire
+            with a German minor. This is a short compilation of projects from my human-computer interactions
+            class. The technologies used include Figma, HTML, CSS, and some python. Previous classes such as
+            CS 518, CS 791, IT 403, and internships I had at companies such as Siemens and Mendix provided
+            a solid foundation which helped me complete the tasks throughout the course.  
+          </p>
+          <div class="hero-links">
+            <a href="https://niallgavin.com" class="btn btn-outline" target="_blank" rel="noopener">Personal Site</a>
+            <a href="https://github.com/niallgavin" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/niallpgavin" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="projects">
+    <div class="container">
+      <h2>Course Projects</h2>
+
+      <article class="project">
+        <div>
+          <img src="./images/Screenshot 2026-04-14 at 2.40.47 PM.png">
+        </div>
+        <div>
+          <h3>Usability Design Sprint</h3>
+          <p class="project-description">
+            Conducted a heuristic evaluation of Reddit's desktop UI using
+            Nielsen's 10 heuristics, then designed and prototyped usability
+            improvements in Figma.
+          </p>
+          <p class="project-description" style="font-size: 0.88rem;">
+            Team: Cassandra Stone, Cameron Green, Alex Harris
+          </p>
+          <a href="https://www.notion.so/Designing-For-Usability-33fa865cf9c480edbd87c104c3ded631" class="project-link">View design doc</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <img src="./images/Image 3-3-26 at 3.21 PM.png">
+        </div>
+        <div>
+          <h3>Gesture Interaction Design Sprint</h3>
+          <p class="project-description">
+            Remapped keyboard controls for a web game to hand-gesture inputs
+            using the MediaPipe Gesture Recognizer and PyAutoGUI. Designed
+            five gesture mappings grounded in interaction theory, covering
+            Fitts' Law, direct manipulation, and error prevention.
+          </p>
+          <p class="project-description" style="font-size: 0.88rem;">
+            Team: Jordan, Cassandra, Montannah
+          </p>
+          <a href="https://noon-flavor-4bc.notion.site/Design-Sprint-for-Gesture-Interaction-319a865cf9c480d7817df3b759a29b27" class="project-link">View design doc</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <img src="./images/Screenshot 2026-05-01 at 11.35.34 PM.png">
+        </div>
+        <div>
+          <h3>Instagram Accessibility Audit</h3>
+          <p class="project-description">
+            Audited Instagram's accessibility for deaf and hard-of-hearing users,
+            analyzing failures against WCAG 2.1/2.2 criteria and first-person
+            accounts from deaf creators. Explored universal design, inclusive
+            design, and value-sensitive design frameworks.
+          </p>
+          <a href="https://cyclic-sword-70d.notion.site/Accessibility-Audit-354bb19ef6a98084823cc21dc0af7f13" class="project-link">View design doc</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="docs">
+    <div class="container">
+      <h2>Design Documents</h2>
+      <p style="color: var(--muted); margin-bottom: 1.5rem;">
+        Design docs for the sprints and assignments completed in HCI.
+      </p>
+      <ul class="docs-list">
+        <li>
+          <a href="https://www.notion.so/Designing-For-Usability-33fa865cf9c480edbd87c104c3ded631" class="doc-title">Usability Design Sprint</a>
+          <span class="doc-course">Design Sprint</span>
+        </li>
+        <li>
+          <a href="https://noon-flavor-4bc.notion.site/Design-Sprint-for-Gesture-Interaction-319a865cf9c480d7817df3b759a29b27" class="doc-title">Gesture Interaction Design Sprint</a>
+          <span class="doc-course">Design Sprint</span>
+        </li>
+        <li>
+          <a href="https://cyclic-sword-70d.notion.site/Accessibility-Audit-354bb19ef6a98084823cc21dc0af7f13" class="doc-title">Instagram Accessibility Audit</a>
+          <span class="doc-course">Homework</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Niall Gavin · University of New Hampshire · CS/IT 780 · Spring 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
